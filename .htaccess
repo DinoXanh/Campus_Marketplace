@@ -1,0 +1,25 @@
+# Đường dẫn gốc là /Campus_Marketplace (hay bất kỳ thư mục nào nằm trong htdocs)
+# Mọi request được chuyển sang public/index.php để xử lý URL đẹp.
+Options -Indexes
+
+# Chặn file cấu hình và tài liệu nội bộ kể cả khi mod_rewrite bị tắt.
+# <FilesMatch> áp dụng cho toàn bộ cây thư mục con, không phụ thuộc rewrite.
+<FilesMatch "^(\.|composer\.(json|lock)|.*\.env)">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|log|md|ini|json|lock|sh|bak|old|swp)$">
+    Require all denied
+</FilesMatch>
+
+# Thư mục chứa đề tài + bản dump gốc, không bao giờ phục vụ qua HTTP
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chặn truy cập trực tiếp các thư mục nguồn (phòng khi mod_rewrite bị tắt)
+    RewriteRule ^(app|config|routes|storage|database|CampusMarketplace_MySQL)(/|$) - [F,L]
+
+    # Toàn bộ request -> public/
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>

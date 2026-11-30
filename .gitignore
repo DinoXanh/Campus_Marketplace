@@ -1,0 +1,41 @@
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Composer
+/vendor/
+
+# Logs and emails
+/storage/logs/
+/storage/mails/
+/storage/tmp/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Database backups
+*.sql.gz
+*.sql.bak
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# User uploaded files
+/public/uploads/*
+!/public/uploads/.htaccess
+
+# Demo and test data
+/CampusMarketplace_MySQL/source/07_seed_demo.sql
+/CampusMarketplace_MySQL/source/10_smoke_test.sql
+/CampusMarketplace_MySQL/sql/campus_marketplace_demo_data.sql
+/CampusMarketplace_MySQL/sql/campus_marketplace_smoke_test.sql
+/database/02_demo_data.sql

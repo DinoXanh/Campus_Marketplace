@@ -1,0 +1,19 @@
+# Thư mục uploads chứa ảnh do người dùng tải lên. File .htaccess ở gốc đã chặn đường dẫn
+# /uploads khi vào qua public/, nhưng nếu Apache cấu Alias trực tiếp vào public/ hoặc mod_php
+# đoán nhầm MIME theo phần mở rộng thì vẫn phải chặn tại chỗ.
+
+# Chỉ phục vụ ảnh, chặn mọi script dù đổi được đuôi file
+<FilesMatch "\.(?i:php|phtml|php3|php4|php5|php7|phps|phar|pl|py|jsp|asp|aspx|sh|cgi|htaccess|bash)$">
+    Require all denied
+</FilesMatch>
+
+# Không cho PHP nhúng vào file ảnh rồi thực thi (chuỗi <?php trong file .jpg cũng không chạy)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
+Options -Indexes -ExecCGI

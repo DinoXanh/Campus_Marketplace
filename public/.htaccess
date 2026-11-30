@@ -1,0 +1,21 @@
+Options -Indexes
+
+<IfModule mod_headers.c>
+    # Apache phục vụ file tĩnh trực tiếp nên không đi qua Response::send(): gỡ đầu mối PHP ở tầng này
+    Header unset X-Powered-By
+    # Tài nguyên tĩnh có "?v=<mtime>" trong URL (hàm asset()) hoặc tên ngẫu nhiên (ảnh upload)
+    # nên lưu một năm: sửa CSS/JS xong là URL đổi, trình duyệt tự nạp bản mới.
+    <FilesMatch "\.(?i:css|js|png|jpe?g|gif|webp|svg|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=31536000"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # URL đẹp: file/thư mục thật được phục vụ trực tiếp, còn lại quay về index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
